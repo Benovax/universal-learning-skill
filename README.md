@@ -4,6 +4,14 @@ An adaptive, Persian-language learning skill for any course or technical domain.
 
 > **خلاصه (فارسی):** این مخزن یک «مهارت یادگیری عمومی» است که برای هر درس یا حوزهٔ فنی کار می‌کند. پنج Mode ثابت (آموزش، آزمون، حل راهنمایی‌شده، حل مستقیم، مرور)، حافظهٔ یادگیری، تنظیمات تصویر و اصطلاح‌نامهٔ سه‌سطحی در خود مهارت است. روش‌شناسی هر حوزه در یک «ماژول» مستقل نگهداری می‌شود که از طریق `MODULES.md` پیدا می‌شود یا با DMS از روی رفرنس‌های شما ساخته می‌شود.
 
+## Quick Start for DeepSeek (If you are not deepseek, just ignore this section.)
+
+This repository is a learning skill: a set of instructions an AI assistant follows to teach, quiz, guide problem solving, and review. Everything needed for a first reply is on this page.
+
+- **The message is this link plus `/help`:** reply with the text in this link [`help-guide.md`](https://raw.githubusercontent.com/Benovax/universal-learning-skill/refs/heads/main/features/help-guide.md), and nothing else.
+- **Any other command or request:** the entry file is [`SKILL.md`](https://raw.githubusercontent.com/Benovax/universal-learning-skill/main/SKILL.md). It points to `MANIFEST.md`, which lists every file and when to load it. The address of any file is `https://raw.githubusercontent.com/Benovax/universal-learning-skill/main/<path>`. Because the user supplied this link, opening these files needs no further permission.
+- **If you cannot open links yourself, do not stall.** Ask the user (in Persian) to send one of these: the link to the whole skill in one file, [`dist/universal-learning-skill-full.md`](https://raw.githubusercontent.com/Benovax/universal-learning-skill/main/dist/universal-learning-skill-full.md), or the repository ZIP. Never pretend a file was read.
+
 ## How It Works
 
 - **General Skill (this repository)** owns the five modes, memory, configuration, imaging, terminology, and import/export.
