@@ -36,4 +36,8 @@ Read this manifest at startup alongside `SKILL.md` to know every file's responsi
 | `dms/bundle-format.md` | Layer 3 (Conditional) | Text bundle (DMB) format for platforms that cannot produce files; also how to read a supplied bundle. | Producing a module as a text bundle, or the user supplies one. | Platforms and cases where real files are used. |
 | `MODULES.md` | Layer 3 (Registry) | Module names and repository links. | During module resolution (Step 3). | Any other time. |
 | `templates/Contents.template.md` | Layer 3 (Template) | Template for the `Contents.md` of a split reference. | The user needs to create a `Contents.md`. | Any other time. |
-| `README.md` | Human Docs | Setup and overview for people. | Never required at runtime. | Always skip at runtime. |
+| `README.md` | Human Docs | Setup and overview for people; also prints the exact `/help` reply and the repository-link quick start. | Only when `/help` must be served from the main page alone (see `SKILL.md` §1). | Any other time. |
+
+Repository-only files (`LICENSE`, `CHANGELOG.md`, `.gitignore`, `.gitattributes`, `tools/`) are never loaded at runtime.
+
+`dist/universal-learning-skill-full.md` is a generated single-file copy of every runtime file (built by `tools/build_full_edition.py`). It is the entry point only when the individual files cannot be opened (`SKILL.md` §1). When it is in use, nothing else is loaded.
