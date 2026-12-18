@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "learning-skill-config-v1.schema.json",
+  "title": "Universal Learning Skill Configuration (learning-skill-config/v1)",
+  "description": "Portable container for explicit user-selected configuration overrides.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "metadata", "overrides"],
+  "properties": {
+    "schema": { "const": "learning-skill-config/v1" },
+    "version": { "const": 1 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "exported_at"],
+      "properties": {
+        "skill": { "const": "universal-learning-skill" },
+        "exported_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "memory": { "type": "string", "enum": ["off", "on", "advanced"] },
+        "imaging": { "type": "string", "enum": ["A", "B", "C"] }
+      }
+    }
+  }
+}

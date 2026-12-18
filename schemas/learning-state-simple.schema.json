@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "learning-state-simple.schema.json",
+  "title": "Simple Learning-State Tracker (learning-state-simple/v1)",
+  "description": "Compact learning state with four blocks: course_context, reference_context, learner_memory, session_context. Contains no key_points, no module content, and no identifiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "course_context", "reference_context", "learner_memory", "session_context"],
+  "properties": {
+    "schema": { "const": "learning-state-simple/v1" },
+    "course_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["course", "module", "user_selected_scope"],
+      "properties": {
+        "course": { "type": "string" },
+        "module": { "$ref": "#/$defs/module" },
+        "user_selected_scope": { "type": ["string", "null"] }
+      }
+    },
+    "reference_context": { "$ref": "#/$defs/referenceContext" },
+    "learner_memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prerequisites_mastered",
+        "prerequisites_pending",
+        "units_completed",
+        "representations_mastered",
+        "recurring_errors",
+        "independent_practice_passed"
+      ],
+      "properties": {
+        "prerequisites_mastered": { "$ref": "#/$defs/stringArray" },
+        "prerequisites_pending": { "$ref": "#/$defs/stringArray" },
+        "units_completed": { "$ref": "#/$defs/stringArray" },
+        "representations_mastered": { "$ref": "#/$defs/stringArray" },
+        "recurring_errors": { "$ref": "#/$defs/stringArray" },
+        "independent_practice_passed": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "session_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_unit", "current_state", "visual_assets"],
+      "properties": {
+        "current_unit": { "type": ["string", "null"] },
+        "current_state": { "type": ["string", "null"] },
+        "visual_assets": { "type": "array", "items": { "$ref": "#/$defs/visualAsset" } }
+      }
+    }
+  },
+  "$defs": {
+    "stringArray": { "type": "array", "items": { "type": "string" } },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "origin", "scope"],
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "origin": { "type": "string", "enum": ["registry", "user-supplied", "dms-built", "none"] },
+        "scope": { "type": ["string", "null"] }
+      }
+    },
+    "referenceContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["references", "active_reference"],
+      "properties": {
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "role", "availability", "locator"],
+            "properties": {
+              "title": { "type": "string" },
+              "authors": { "$ref": "#/$defs/stringArray" },
+              "edition": { "type": ["string", "integer", "null"] },
+              "role": { "type": "string", "enum": ["primary", "supplementary"] },
+              "availability": { "type": "string", "enum": ["available", "unavailable"] },
+              "locator": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "active_reference": { "type": ["string", "null"] }
+      }
+    },
+    "visualAsset": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["reference", "original"] },
+        "reference": { "type": ["string", "null"] },
+        "locator": { "type": ["string", "null"] },
+        "figure": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] },
+        "visual_type": { "type": ["string", "null"] },
+        "recognized_name": { "type": ["string", "null"] },
+        "schema": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

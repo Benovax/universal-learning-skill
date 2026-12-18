@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "learning-state-advanced.schema.json",
+  "title": "Transferable Advanced Learning State (learning-state-advanced/v1, without key_points)",
+  "description": "Self-contained transferable learning state for cross-chat continuation. Four blocks: course_context, reference_context, learner_memory, session_context. Explicitly excludes key_points, module content, source maps, and identifiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "metadata",
+    "course_context",
+    "reference_context",
+    "learner_memory",
+    "session_context",
+    "continuation_rules",
+    "import_origins"
+  ],
+  "properties": {
+    "schema": { "const": "learning-state-advanced/v1" },
+    "version": { "type": "string" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "memory_mode", "updated_at"],
+      "properties": {
+        "language": { "type": "string" },
+        "memory_mode": { "const": "advanced" },
+        "updated_at": { "type": ["string", "null"] }
+      }
+    },
+    "course_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["course", "module", "user_selected_scope"],
+      "properties": {
+        "course": { "type": "string" },
+        "module": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "origin", "scope"],
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "origin": { "type": "string", "enum": ["registry", "user-supplied", "dms-built", "none"] },
+            "scope": { "type": ["string", "null"] }
+          }
+        },
+        "user_selected_scope": { "type": ["string", "null"] }
+      }
+    },
+    "reference_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["references", "active_reference"],
+      "properties": {
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "role", "availability", "locator"],
+            "properties": {
+              "title": { "type": "string" },
+              "authors": { "$ref": "#/$defs/stringArray" },
+              "edition": { "type": ["string", "integer", "null"] },
+              "role": { "type": "string", "enum": ["primary", "supplementary"] },
+              "availability": { "type": "string", "enum": ["available", "unavailable"] },
+              "locator": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "active_reference": { "type": ["string", "null"] }
+      }
+    },
+    "learner_memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coverage", "prerequisites", "mastery", "reference_mastery", "misconceptions", "terminology"],
+      "properties": {
+        "coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["concept", "status", "taught_in"],
+            "properties": {
+              "concept": { "type": "string" },
+              "status": { "type": "string", "enum": ["taught", "practiced", "demonstrated"] },
+              "taught_in": {
+                "type": "array",
+                "items": { "type": "string", "enum": ["tutor", "problem", "imported"] }
+              },
+              "subtopics": { "$ref": "#/$defs/stringArray" }
+            }
+          }
+        },
+        "prerequisites": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mastered", "pending", "gaps_identified"],
+          "properties": {
+            "mastered": { "$ref": "#/$defs/stringArray" },
+            "pending": { "$ref": "#/$defs/stringArray" },
+            "gaps_identified": { "$ref": "#/$defs/stringArray" }
+          }
+        },
+        "mastery": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["concept", "level", "evidence"],
+            "properties": {
+              "concept": { "type": "string" },
+              "level": { "type": "string", "enum": ["partial", "practiced", "demonstrated"] },
+              "evidence": { "type": "string", "minLength": 1 },
+              "representations_mastered": { "$ref": "#/$defs/stringArray" }
+            }
+          }
+        },
+        "reference_mastery": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reference", "unit", "level", "evidence"],
+            "properties": {
+              "reference": { "type": "string" },
+              "unit": { "type": "string" },
+              "level": { "type": "string", "enum": ["partial", "practiced", "demonstrated"] },
+              "evidence": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "misconceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["description", "status"],
+            "properties": {
+              "concept": { "type": ["string", "null"] },
+              "description": { "type": "string" },
+              "status": { "type": "string", "enum": ["active", "resolved"] },
+              "origin": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "terminology": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["term_en", "term_fa", "level", "defined_in_glossary"],
+            "properties": {
+              "term_en": { "type": "string" },
+              "term_fa": { "type": "string" },
+              "level": { "type": "integer", "enum": [1, 2] },
+              "defined_in_glossary": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "session_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active_mode",
+        "tutor_state",
+        "last_topic",
+        "last_completed_activity",
+        "next_step",
+        "pending_items",
+        "visual_assets"
+      ],
+      "properties": {
+        "active_mode": { "type": "string", "enum": ["tutor", "quiz", "problem", "problem:solve", "review"] },
+        "tutor_state": { "type": ["string", "null"] },
+        "last_topic": { "type": ["string", "null"] },
+        "last_completed_activity": { "type": ["string", "null"] },
+        "next_step": { "type": ["string", "null"] },
+        "pending_items": { "$ref": "#/$defs/stringArray" },
+        "visual_assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": { "type": "string", "enum": ["reference", "original"] },
+              "reference": { "type": ["string", "null"] },
+              "locator": { "type": ["string", "null"] },
+              "figure": { "type": ["string", "null"] },
+              "title": { "type": ["string", "null"] },
+              "visual_type": { "type": ["string", "null"] },
+              "recognized_name": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "continuation_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_first",
+        "key_point_extraction",
+        "preserve_existing_learning_state",
+        "do_not_assume_unavailable_history",
+        "require_evidence_for_mastery"
+      ],
+      "properties": {
+        "reference_first": { "type": "boolean" },
+        "key_point_extraction": { "const": "tutor_teaching_messages_only" },
+        "preserve_existing_learning_state": { "type": "boolean" },
+        "do_not_assume_unavailable_history": { "type": "boolean" },
+        "require_evidence_for_mastery": { "type": "boolean" }
+      }
+    },
+    "import_origins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "import_type"],
+        "properties": {
+          "source": { "type": "string" },
+          "imported_at": { "type": ["string", "null"] },
+          "import_type": { "type": "string", "enum": ["points", "memory"] },
+          "schema": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stringArray": { "type": "array", "items": { "type": "string" } }
+  }
+}

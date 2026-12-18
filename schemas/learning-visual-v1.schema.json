@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "learning-visual-v1.schema.json",
+  "title": "Learning Visual Specification (learning-visual/v1)",
+  "description": "Renderer-neutral structured JSON for original diagrams and qualitative or quantitative visualizations in any domain. Kinds and geometries are free-form strings so that a module's Capability-VisualSchema.json can constrain them to domain vocabularies without contradicting this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "visual_type",
+    "title",
+    "purpose",
+    "canvas",
+    "elements",
+    "vectors",
+    "regions",
+    "curves",
+    "rendering_rules"
+  ],
+  "properties": {
+    "schema": { "const": "learning-visual/v1" },
+    "visual_type": {
+      "type": "string",
+      "enum": ["diagram", "coordinate_system", "plot", "geometry", "network", "flow", "other"]
+    },
+    "domain_type": {
+      "type": ["string", "null"],
+      "description": "Optional domain-specific diagram type. A module's Capability-VisualSchema.json may constrain its values."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "coordinate_origin", "coordinate_system", "units", "background"],
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "coordinate_origin": { "const": "top-left" },
+        "coordinate_system": {
+          "type": "string",
+          "description": "The coordinate frame the diagram represents, for example Cartesian x-y, polar, or a named frame."
+        },
+        "units": {
+          "type": "string",
+          "description": "Canvas-coordinate units or 'dimensionless'; physical or domain units belong on quantities and axes."
+        },
+        "background": { "type": "string" },
+        "qualitative_only": { "type": "boolean", "default": false }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "label", "position"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "position": { "$ref": "#/$defs/point" },
+          "size": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "value": { "type": ["number", "string", "null"] },
+          "unit": { "type": ["string", "null"] },
+          "properties": { "type": "object" }
+        }
+      }
+    },
+    "vectors": {
+      "type": "array",
+      "description": "Directed quantities drawn as arrows.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "origin", "components", "label"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "origin": { "$ref": "#/$defs/point" },
+          "components": { "$ref": "#/$defs/point" },
+          "label": { "type": "string" },
+          "unit": { "type": ["string", "null"] },
+          "scale_factor": { "type": "number", "exclusiveMinimum": 0 },
+          "properties": { "type": "object" }
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "description": "Surfaces, areas, loops, boundaries, or paths.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "label", "geometry"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "geometry": { "type": "string", "minLength": 1 },
+          "center_or_origin": { "$ref": "#/$defs/point" },
+          "radius": { "type": "number", "exclusiveMinimum": 0 },
+          "length": { "type": "number", "exclusiveMinimum": 0 },
+          "normal": { "$ref": "#/$defs/point" },
+          "orientation": { "type": "string" },
+          "closed": { "type": "boolean" },
+          "properties": { "type": "object" }
+        }
+      }
+    },
+    "curves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "label", "points"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "points": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/point" } },
+          "data_units": { "type": ["string", "null"] },
+          "qualitative": { "type": "boolean", "default": true },
+          "properties": { "type": "object" }
+        }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "position"],
+        "properties": {
+          "text": { "type": "string" },
+          "position": { "$ref": "#/$defs/point" },
+          "kind": {
+            "type": "string",
+            "enum": ["label", "unit", "equation", "assumption", "warning", "legend", "other"]
+          }
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "description": "Optional structured numeric data for plots or samples. Include only values that were actually calculated or supplied."
+    },
+    "rendering_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preserve_geometry",
+        "preserve_coordinate_frame",
+        "preserve_values",
+        "preserve_directions",
+        "preserve_orientation",
+        "preserve_labels_and_units",
+        "do_not_add_or_remove_objects",
+        "do_not_invent_numerical_data",
+        "distinguish_qualitative_from_quantitative"
+      ],
+      "properties": {
+        "preserve_geometry": { "type": "boolean" },
+        "preserve_coordinate_frame": { "type": "boolean" },
+        "preserve_values": { "type": "boolean" },
+        "preserve_directions": { "type": "boolean" },
+        "preserve_orientation": { "type": "boolean" },
+        "preserve_labels_and_units": { "type": "boolean" },
+        "do_not_add_or_remove_objects": { "type": "boolean" },
+        "do_not_invent_numerical_data": { "type": "boolean" },
+        "distinguish_qualitative_from_quantitative": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    }
+  }
+}
