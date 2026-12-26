@@ -118,3 +118,12 @@ Active only when the user runs `/config:memory:advanced`. Designed to be **self-
 7. **Non-destructive updates:** append or refine entries. Never silently overwrite prior coverage, mastery evidence, or misconceptions.
 8. **Course isolation:** before import, compare `course_context` with the active course and module (Invariant 7). On a mismatch, report it and make no changes. A different reference for the same course is not a mismatch; it is a reference switch.
 9. **Content limits:** never store key points, module content, source maps, reference text, or identifiers (Invariants 3, 9, 10). `locator` is a short human-readable position (for example a chapter, section, and printed page), not a map of the reference.
+
+---
+
+## Memory Update Display
+
+1. **Trigger:** a message that changes `course_context`, `reference_context`, or `learner_memory` (new coverage, evidence-based mastery, a settled prerequisite, a recorded or cleared misconception, a reference or scope change, a defined term). A change to `session_context` alone never triggers a display.
+2. **What to show:** at the very end of that same message, under the heading `به‌روزرسانی مموری`, the complete current JSON of this tier in one `json` code block. It is the last element of the message, after key points, the answer key, and the glossary.
+3. **Only then:** a message that changed none of those blocks shows no memory block, and an update already shown is never repeated. With memory `off`, nothing is shown.
+4. `/export:memory*` still produces the full export on request (`features/import-export.md`).

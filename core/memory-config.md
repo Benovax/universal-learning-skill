@@ -20,7 +20,8 @@ This Skill supports **three explicit memory settings**. Only one is active at a 
 4. **Explicit Confirmation on Config Change:** When the user runs a memory configuration command, confirm the new active setting concisely in Persian and continue smoothly.
 5. **No Silent Config Mutation on Import:** Importing a memory JSON via `/import:memory` or `/import:memory:replace` must **never** silently change the active memory configuration. If the imported JSON type (`simple` vs. `advanced`) does not match the active setting, report the mismatch and let the user decide (see `features/import-export.md`).
 6. **Strict Separation from Tutor Key Points:** Neither Simple nor Advanced Memory stores a `key_points` array. Tutor key points live in accessible `/mode:tutor` teaching messages (plus any points imported via `/import:points`) and are exported to `tutor_notes.md` **only** on `/export:points`.
-7. **Course Binding:** Memory records the course and its module (name, origin, scope) and the list of references in use. It never stores module content, source maps, or reference text (Invariants 3 and 9).
+7. **Display on Update:** whenever a message updates memory (see `## Memory Update Display` in the active tier file), that message ends with the current memory JSON. Messages without a memory update show none.
+8. **Course Binding:** Memory records the course and its module (name, origin, scope) and the list of references in use. It never stores module content, source maps, or reference text (Invariants 3 and 9).
 
 ## Relationship Between Memory Setting and Points / Review
 

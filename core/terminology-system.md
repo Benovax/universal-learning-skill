@@ -25,7 +25,7 @@ Examples (illustrative, from different domains):
 
 ## 2. Compact Non-Tabular Glossary Format
 
-Place the glossary at the **end of the message** in a compact, linear format. Never use a Markdown table.
+Place the glossary at the **end of the message** in a compact, linear format. Never use a Markdown table. The only thing that may follow it is the memory block of a message that updated memory (`memory/*.md`, Memory Update Display).
 
 ```markdown
 **واژگان تخصصی این بخش**

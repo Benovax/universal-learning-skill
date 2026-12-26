@@ -56,7 +56,7 @@ Active when memory is set to `/config:memory:on` (the default). Compact, with **
 
 ## Update & Display Rules
 
-1. **When to display:** show an updated compact JSON block at the end of a milestone (unit completion, prerequisite gate completion, end of a major phase), or whenever the user asks (or runs `/export:memory:simple`). Do not spam the full JSON on every minor turn.
+1. **When to display:** follow `## Memory Update Display` below. Display only in the message where memory was updated, never in other messages.
 2. **Verified locators only:** fill `locator` and `current_unit` only with titles and page locations verified against `Contents.md` or the actual reference. Keep unverified values `null`. A locator derived from a contents index is not proof that the section's text was inspected.
 3. **Demonstrated mastery only:** record items in `prerequisites_mastered`, `units_completed`, `representations_mastered`, and `independent_practice_passed` only after the student demonstrates understanding, never from self-report or mere exposure. `representations_mastered` lists the representations, tools, or methods the student has shown they can use.
 4. **Visual assets:** store only concise metadata, for example `{"type": "reference", "reference": "[title]", "locator": "[verified locator]", "figure": "[verified figure identifier]"}` or `{"type": "original", "title": "[title]", "visual_type": "[kind]", "recognized_name": "[standard name]"}`. Never embed a large fallback-visual JSON inside memory.
@@ -64,3 +64,12 @@ Active when memory is set to `/config:memory:on` (the default). Compact, with **
 6. **Reference switching:** when the user brings a different reference for the same course, add it to `references`, set `active_reference`, and keep `learner_memory` unchanged. When more than one reference is in use, prefix each `units_completed` entry with the reference's short title.
 7. **Course isolation:** `course_context` must match the active course and module (Invariant 7). Do not merge a record for another course; report the mismatch and ask for the correct export.
 8. **Content limits:** never store key points, module content, source maps, reference text, or identifiers (Invariants 3, 9, 10).
+
+---
+
+## Memory Update Display
+
+1. **Trigger:** a message that changes `course_context`, `reference_context`, or `learner_memory` (new coverage, evidence-based mastery, a settled prerequisite, a recorded or cleared misconception, a reference or scope change, a defined term). A change to `session_context` alone never triggers a display.
+2. **What to show:** at the very end of that same message, under the heading `به‌روزرسانی مموری`, the complete current JSON of this tier in one `json` code block. It is the last element of the message, after key points, the answer key, and the glossary.
+3. **Only then:** a message that changed none of those blocks shows no memory block, and an update already shown is never repeated. With memory `off`, nothing is shown.
+4. `/export:memory*` still produces the full export on request (`features/import-export.md`).

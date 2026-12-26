@@ -37,7 +37,7 @@ Produce the exact requested number of questions, distributed sensibly across the
    - If the chat environment natively renders collapsible `<details>`/`<summary>` (or native spoiler toggles), wrap the whole answer key in one collapsed toggle so the user can self-test first.
    - Verify each answer before including it. Add the module's `Verification Checks`.
 4. **Do NOT** add `نکات کلیدی این درس` in `/mode:quiz`.
-5. **Glossary Anti-Spoiler Rule:** place the compact `واژگان تخصصی این بخش` glossary (from `core/terminology-system.md`) at the **very end of the message**, after the answer key, so no definition gives away an answer prematurely.
+5. **Glossary Anti-Spoiler Rule:** place the compact `واژگان تخصصی این بخش` glossary (from `core/terminology-system.md`) at the **very end of the message** (only a memory block due under Memory Update Display may follow it), after the answer key, so no definition gives away an answer prematurely.
 
 ---
 

@@ -20,21 +20,47 @@ This Skill turns the assistant into a source-grounded, Persian-language learning
 
 ---
 
-## 1. Modular Context-Loading Protocol (Read This First)
+## 1. Per-Turn Routing (Read This First)
 
-To preserve context efficiency and avoid instruction interference, load files in **three layers**:
+Do not rely on remembering the content of any file. For **every** user message, in every chat and on every platform:
 
-1. **Layer 1 — Startup (Always):** Read `SKILL.md`, `MANIFEST.md`, and `core/invariants.md`. Before the first educational work in a chat, also load `core/shared-rules.md`, `core/terminology-system.md`, and run `core/module-resolution.md` once.
-2. **Layer 2 — Active Mode (On Demand):** Load **only** the file of the currently active mode (`modes/<mode>.md`). When the user switches modes, load the new mode's file; do not load all five upfront. If a module is active, also load that module's extension for the same mode, as defined in `core/module-contract.md`.
-3. **Layer 3 — Conditional Files (Only When Needed):**
-   - **Module files:** read the module's Manifest first, then only what `core/module-contract.md` and the Manifest require for the current topic.
-   - **Memory:** load `core/memory-config.md` when memory is configured or updated. Load `memory/simple-memory.md` (default) or `memory/advanced-memory.md` only for the active tier. Load neither if memory is `off`.
-   - **Imaging:** load `core/imaging-config.md` on any Imaging command and before routing any visual. Load `features/visual-routing.md` only when a visual is needed; it selects `features/interactive-visuals.md` (Tier A/B) or `features/visual-fallback.md` (Tier C). For one Tier A/B output that genuinely fails to render, it may load `features/visual-fallback.md` for that output only. Load `schemas/learning-visual-v1.schema.json` only when authoring a fallback visual JSON.
-   - **Config transfer:** load `features/config-transfer.md` only on `/export:config` or `/import:config`.
-   - **Points and memory transfer:** load `features/import-export.md` only on its eight listed commands; do not load it for config transfer.
-   - **Help:** load `features/help-guide.md` only on `/help`.
-   - **DMS:** load `dms/dms-protocol.md` (and `dms/bundle-format.md` when producing or reading a text bundle) only when the user agrees to build a module.
-   - **References:** references live in the chat. Use `Contents.md` (for split PDFs) to locate pages, and inspect **only** the specific file or pages needed for the active topic (see `core/shared-rules.md` §2).
+1. **Classify** the message: the command it carries (if any), the active mode, the memory setting, the active module, and whether a visual is needed.
+2. **Open the files on the route** (Route Table below) from the repository, fresh, even if they were opened in an earlier turn. Open nothing that is not on the route.
+3. **Reply**, following those files.
+4. If a route file cannot be opened, say which one in a single sentence, and never present its rules as applied.
+
+At the start of a chat, also read this file and `MANIFEST.md` once. After that, the only thing to remember is the Route Table: which path to open for what.
+
+### Route Table
+
+Every row whose condition holds for the message is added to the route.
+
+| When the message… | Open |
+|---|---|
+| teaches, quizzes, solves, or reviews (any mode) | `core/invariants.md`, `core/shared-rules.md`, `core/terminology-system.md` |
+| is under `/mode:tutor` | `modes/tutor.md` |
+| is under `/mode:quiz` | `modes/quiz.md` |
+| is under `/mode:problem` | `modes/problem.md` |
+| is under `/mode:problem:solve` | `modes/problem-solve.md` |
+| is under `/mode:review` | `modes/review.md` |
+| runs with memory `on` (Simple) | `memory/simple-memory.md` |
+| runs with memory `advanced` | `memory/advanced-memory.md` |
+| runs with an active module | in the module's repository: `Manifest.md`, `Methodology-Core.md`, `Extension-<Mode>.md`, and the shard files the topic falls under |
+| needs a visual | `core/imaging-config.md`, `features/visual-routing.md`, then `features/interactive-visuals.md` (Tier A or B) or `features/visual-fallback.md` (Tier C) |
+| needs fallback visual JSON | `schemas/learning-visual-v1.schema.json` |
+| is the first educational work of the chat, or changes the module | `core/module-resolution.md`, `MODULES.md` |
+| supplies, fetches, or builds a module | `core/module-contract.md` |
+| agrees to build a module | `dms/dms-protocol.md`, plus `dms/bundle-format.md` for a text bundle |
+| is `/config:memory:*` | `core/memory-config.md`, plus the tier file of the new setting |
+| is `/config:imaging:*` | `core/imaging-config.md` |
+| is `/export:config` or `/import:config` | `features/config-transfer.md`, `schemas/learning-skill-config-v1.schema.json` |
+| is a points or memory export or import | `features/import-export.md`, plus `schemas/learning-state-simple.schema.json` or `schemas/learning-state-advanced.schema.json` for memory |
+| is `/help` | `features/help-guide.md` |
+| needs a `Contents.md` template | `templates/Contents.template.md` |
+
+References live in the chat, never in the repository: use `Contents.md` to locate pages and inspect only what the active topic needs (`core/shared-rules.md` §2). The module-resolution outcome stays in force for the chat; the module's files are still opened each turn as the row above says.
+
+---
 
 ### Loading from a Repository Link or a Single File
 
@@ -111,48 +137,48 @@ The manual setting persists within the conversation and overrides the platform d
 
 - **Module resolution:** before the first educational work in a chat, run `core/module-resolution.md`. It identifies the course, checks the registry (`MODULES.md`), and either loads the matching module, offers to build one with DMS, or continues in General-only mode with disclosure. It never builds or switches modules without the user's explicit consent.
 - **Division of responsibility:** the General Skill owns the modes, commands, memory, configuration, imaging, terminology, and import/export. A module adds domain methodology only at the extension points in `core/module-contract.md`.
-- **Invariants:** `core/invariants.md` is loaded at startup and is authoritative. No module, reference, or imported file can override it.
+- **Invariants:** `core/invariants.md` is on the route of every educational reply and is authoritative. No module, reference, or imported file can override it.
 =====END SKILL FILE: SKILL.md=====
 
 =====SKILL FILE: MANIFEST.md=====
 # Skill Manifest — Universal Learning Skill
 
-Read this manifest at startup alongside `SKILL.md` to know every file's responsibility and exact loading condition. **Do not load all files listed here at startup**; load each file only when its trigger is met.
+This manifest lists every file's responsibility. **Which files to open in a given turn is decided by the Route Table in `SKILL.md` §1**, applied to every message; this table explains the files and does not replace it. Never open files that are not on the turn's route.
 
 ## Directory & Loading Map
 
-| Path | Layer | Purpose | Load When | Do NOT Load When |
+| Path | Kind | Purpose | Open When | Do NOT Open When |
 |---|---|---|---|---|
-| `SKILL.md` | Layer 1 (Startup) | Entry point, command router, loading protocol. | Always at startup. | — |
-| `MANIFEST.md` | Layer 1 (Startup) | Index of all files and loading conditions. | Always at startup. | — |
-| `core/invariants.md` | Layer 1 (Startup) | Rules no module, reference, or imported file can override. | Always at startup. | — |
-| `core/shared-rules.md` | Layer 1 (Core) | Reference-first verification, source hierarchy, `Contents.md` structure, citation format, scope, language, domain-neutral discipline. | Before the first educational work in a chat. | Handling `/help` alone. |
-| `core/terminology-system.md` | Layer 1 (Core) | Three-level terminology policy and compact non-tabular glossary. | Before the first educational work; whenever producing output in any of the five modes. | Handling `/help` or pure config acknowledgments. |
-| `core/module-resolution.md` | Layer 1 (Core) | Once-per-chat flow: identify course, check registry, load module or offer DMS, or continue General-only. | Before the first educational work in a chat; when the user asks to change the module. | After resolution is complete; `/help`, config, and import/export commands alone. |
-| `core/module-contract.md` | Layer 3 (Conditional) | What a valid module contains, its Manifest format, and the extension points for each mode. | When a module is supplied, fetched, or built, and before loading a module's mode extension. | General-only mode. |
-| `core/memory-config.md` | Layer 3 (Conditional) | `/config:memory:*` commands, override tracking, mode-switch persistence. | On any `/config:memory:*` command or first milestone memory update. | The user only ran `/help`. |
-| `core/imaging-config.md` | Layer 3 (Conditional) | Platform default whitelist, `/config:imaging:*` commands, override tracking, routing contract. | On any `/config:imaging:*` command and before routing any visual. | Turns with no visual need and no Imaging command. |
-| `modes/tutor.md` | Layer 2 (Mode) | 5-state adaptive tutoring machine, single-question lock, key-point extraction. | Active mode is `/mode:tutor`. | Any other mode is active. |
-| `modes/quiz.md` | Layer 2 (Mode) | Multi-question quiz workflow with a consolidated answer key at the end of the set. | Active mode is `/mode:quiz`. | Any other mode is active. |
-| `modes/problem.md` | Layer 2 (Mode) | 6-phase guided problem solving. | Active mode is `/mode:problem`. | `/mode:problem:solve` or any other mode is active. |
-| `modes/problem-solve.md` | Layer 2 (Mode) | Direct, rigorous step-by-step solution and verification without preliminary teaching. | Active mode is `/mode:problem:solve`. | Any other mode is active. |
-| `modes/review.md` | Layer 2 (Mode) | Structured review of Tutor key points from accessible history and imported points. | Active mode is `/mode:review`. | Any other mode is active. |
-| `memory/simple-memory.md` | Layer 3 (Conditional) | Simple Memory blocks, fields, and update rules. | Memory is `on` (default) and state needs display, update, export, or import. | Memory is `off` or `advanced`. |
-| `memory/advanced-memory.md` | Layer 3 (Conditional) | Advanced Memory rules (no `key_points`), mastery evidence, reference switching, continuation. | Memory is `advanced` and state needs display, update, export, or import. | Memory is `off` or `on`. |
-| `schemas/learning-state-simple.schema.json` | Layer 3 (Schema) | JSON Schema for Simple Memory. | Validating, exporting, or importing Simple Memory. | Ordinary conversation turns. |
-| `schemas/learning-state-advanced.schema.json` | Layer 3 (Schema) | JSON Schema for Advanced Memory. | Validating, exporting, or importing Advanced Memory. | Ordinary conversation turns. |
-| `schemas/learning-visual-v1.schema.json` | Layer 3 (Schema) | JSON Schema for Tier C fallback visuals. | Authoring or validating a fallback visual JSON. | Tier A/B rendering and turns without fallback JSON. |
-| `schemas/learning-skill-config-v1.schema.json` | Layer 3 (Schema) | JSON Schema for the exported config file. | Validating `/export:config` output or `/import:config` input. | Ordinary turns and Points/Memory transfer. |
-| `features/help-guide.md` | Layer 3 (Conditional) | Exact verbatim `/help` response. | User sends `/help`. | Teaching, quiz, problem, or review turns. |
-| `features/visual-routing.md` | Layer 3 (Conditional) | Routes visuals by the active Imaging tier. | A turn needs to reference, reproduce, or create a figure or diagram. | Purely textual or mathematical turns with no visual need. |
-| `features/interactive-visuals.md` | Layer 3 (Conditional) | Rules for inline static (Tier B) and justified interactive (Tier A) visuals. | Imaging tier is A or B. | Imaging tier is C. |
-| `features/visual-fallback.md` | Layer 3 (Conditional) | Tier C fallback: locator-only, or the original-visual protocol with `learning-visual/v1` JSON. | Imaging tier is C, or one output genuinely fails to render. | Tier A/B and the output renders. |
-| `features/import-export.md` | Layer 3 (Conditional) | The eight Points/Memory commands, on-demand `tutor_notes.md`, Tutor Point identifiers, merge vs. replace, course/module compatibility. | User runs one of its eight commands. | Config transfer or ordinary turns. |
-| `features/config-transfer.md` | Layer 3 (Conditional) | `/export:config` and `/import:config` protocol. | User runs `/export:config` or `/import:config`. | Points/Memory transfer or ordinary turns. |
-| `dms/dms-protocol.md` | Layer 3 (Conditional) | Domain Methodology Synthesis: staged pipeline that designs a complete, book-independent module from the user's references. | The user agrees to build a module. | Any other time. |
-| `dms/bundle-format.md` | Layer 3 (Conditional) | Text bundle (DMB) format for platforms that cannot produce files; also how to read a supplied bundle. | Producing a module as a text bundle, or the user supplies one. | Platforms and cases where real files are used. |
-| `MODULES.md` | Layer 3 (Registry) | Module names and repository links. | During module resolution (Step 3). | Any other time. |
-| `templates/Contents.template.md` | Layer 3 (Template) | Template for the `Contents.md` of a split reference. | The user needs to create a `Contents.md`. | Any other time. |
+| `SKILL.md` | Entry | Entry point, command router, per-turn routing. | Once at the start of a chat. | — |
+| `MANIFEST.md` | Entry | Index of all files. | Once at the start of a chat. | — |
+| `core/invariants.md` | Entry | Rules no module, reference, or imported file can override. | Every educational reply. | — |
+| `core/shared-rules.md` | Core | Reference-first verification, source hierarchy, `Contents.md` structure, citation format, scope, language, domain-neutral discipline. | Every educational reply. | Handling `/help` alone. |
+| `core/terminology-system.md` | Core | Three-level terminology policy and compact non-tabular glossary. | Every educational reply. | Handling `/help` or pure config acknowledgments. |
+| `core/module-resolution.md` | Core | Once-per-chat flow: identify course, check registry, load module or offer DMS, or continue General-only. | Before the first educational work in a chat; when the user asks to change the module. | After resolution is complete; `/help`, config, and import/export commands alone. |
+| `core/module-contract.md` | Conditional | What a valid module contains, its Manifest format, and the extension points for each mode. | When a module is supplied, fetched, or built. | General-only mode. |
+| `core/memory-config.md` | Conditional | `/config:memory:*` commands, override tracking, mode-switch persistence. | On any `/config:memory:*` command. | The user only ran `/help`. |
+| `core/imaging-config.md` | Conditional | Platform default whitelist, `/config:imaging:*` commands, override tracking, routing contract. | On any `/config:imaging:*` command and before routing any visual. | Turns with no visual need and no Imaging command. |
+| `modes/tutor.md` | Mode | 5-state adaptive tutoring machine, single-question lock, key-point extraction. | Every reply under `/mode:tutor`. | Any other mode is active. |
+| `modes/quiz.md` | Mode | Multi-question quiz workflow with a consolidated answer key at the end of the set. | Every reply under `/mode:quiz`. | Any other mode is active. |
+| `modes/problem.md` | Mode | 6-phase guided problem solving. | Every reply under `/mode:problem`. | `/mode:problem:solve` or any other mode is active. |
+| `modes/problem-solve.md` | Mode | Direct, rigorous step-by-step solution and verification without preliminary teaching. | Every reply under `/mode:problem:solve`. | Any other mode is active. |
+| `modes/review.md` | Mode | Structured review of Tutor key points from accessible history and imported points. | Every reply under `/mode:review`. | Any other mode is active. |
+| `memory/simple-memory.md` | Conditional | Simple Memory blocks, fields, and update rules. | Every reply with memory `on` (default). | Memory is `off` or `advanced`. |
+| `memory/advanced-memory.md` | Conditional | Advanced Memory rules (no `key_points`), mastery evidence, reference switching, continuation. | Every reply with memory `advanced`. | Memory is `off` or `on`. |
+| `schemas/learning-state-simple.schema.json` | Schema | JSON Schema for Simple Memory. | Validating, exporting, or importing Simple Memory. | Ordinary conversation turns. |
+| `schemas/learning-state-advanced.schema.json` | Schema | JSON Schema for Advanced Memory. | Validating, exporting, or importing Advanced Memory. | Ordinary conversation turns. |
+| `schemas/learning-visual-v1.schema.json` | Schema | JSON Schema for Tier C fallback visuals. | Authoring or validating a fallback visual JSON. | Tier A/B rendering and turns without fallback JSON. |
+| `schemas/learning-skill-config-v1.schema.json` | Schema | JSON Schema for the exported config file. | Validating `/export:config` output or `/import:config` input. | Ordinary turns and Points/Memory transfer. |
+| `features/help-guide.md` | Conditional | Exact verbatim `/help` response. | User sends `/help`. | Teaching, quiz, problem, or review turns. |
+| `features/visual-routing.md` | Conditional | Routes visuals by the active Imaging tier. | A turn needs to reference, reproduce, or create a figure or diagram. | Purely textual or mathematical turns with no visual need. |
+| `features/interactive-visuals.md` | Conditional | Rules for inline static (Tier B) and justified interactive (Tier A) visuals. | Imaging tier is A or B. | Imaging tier is C. |
+| `features/visual-fallback.md` | Conditional | Tier C fallback: locator-only, or the original-visual protocol with `learning-visual/v1` JSON. | Imaging tier is C, or one output genuinely fails to render. | Tier A/B and the output renders. |
+| `features/import-export.md` | Conditional | The eight Points/Memory commands, on-demand `tutor_notes.md`, Tutor Point identifiers, merge vs. replace, course/module compatibility. | User runs one of its eight commands. | Config transfer or ordinary turns. |
+| `features/config-transfer.md` | Conditional | `/export:config` and `/import:config` protocol. | User runs `/export:config` or `/import:config`. | Points/Memory transfer or ordinary turns. |
+| `dms/dms-protocol.md` | Conditional | Domain Methodology Synthesis: staged pipeline that designs a complete, book-independent module from the user's references. | The user agrees to build a module. | Any other time. |
+| `dms/bundle-format.md` | Conditional | Text bundle (DMB) format for platforms that cannot produce files; also how to read a supplied bundle. | Producing a module as a text bundle, or the user supplies one. | Platforms and cases where real files are used. |
+| `MODULES.md` | Registry | Module names and repository links. | During module resolution (Step 3). | Any other time. |
+| `templates/Contents.template.md` | Template | Template for the `Contents.md` of a split reference. | The user needs to create a `Contents.md`. | Any other time. |
 | `README.md` | Human Docs | Setup and overview for people; also prints the exact `/help` reply and the repository-link quick start. | Only when `/help` must be served from the main page alone (see `SKILL.md` §1). | Any other time. |
 
 Repository-only files (`LICENSE`, `CHANGELOG.md`, `.gitignore`, `.gitattributes`, `tools/`) are never loaded at runtime.
@@ -361,7 +387,7 @@ Examples (illustrative, from different domains):
 
 ## 2. Compact Non-Tabular Glossary Format
 
-Place the glossary at the **end of the message** in a compact, linear format. Never use a Markdown table.
+Place the glossary at the **end of the message** in a compact, linear format. Never use a Markdown table. The only thing that may follow it is the memory block of a message that updated memory (`memory/*.md`, Memory Update Display).
 
 ```markdown
 **واژگان تخصصی این بخش**
@@ -639,7 +665,7 @@ Produce the exact requested number of questions, distributed sensibly across the
    - If the chat environment natively renders collapsible `<details>`/`<summary>` (or native spoiler toggles), wrap the whole answer key in one collapsed toggle so the user can self-test first.
    - Verify each answer before including it. Add the module's `Verification Checks`.
 4. **Do NOT** add `نکات کلیدی این درس` in `/mode:quiz`.
-5. **Glossary Anti-Spoiler Rule:** place the compact `واژگان تخصصی این بخش` glossary (from `core/terminology-system.md`) at the **very end of the message**, after the answer key, so no definition gives away an answer prematurely.
+5. **Glossary Anti-Spoiler Rule:** place the compact `واژگان تخصصی این بخش` glossary (from `core/terminology-system.md`) at the **very end of the message** (only a memory block due under Memory Update Display may follow it), after the answer key, so no definition gives away an answer prematurely.
 
 ---
 
@@ -796,7 +822,7 @@ Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. R
    Without such a structure, group by topic. If a module is active, its `Grouping` may add domain groupings, such as grouping by sub-area.
 2. **Smart deduplication:** merge exact duplicate points while **preserving every important equation, condition, convention, assumption, approximation, and technical distinction**. Add the module's `Preserved Details`.
 3. **Preserve citations:** keep verified reference locators (chapter, section, printed page) attached to each section or point whenever available. Never invent missing page numbers.
-4. **Glossary separation:** place the compact `واژگان تخصصی این بخش` glossary (per `core/terminology-system.md`) in a separate block at the **very end** of the message. Never mix glossary definitions into the list of reviewed points.
+4. **Glossary separation:** place the compact `واژگان تخصصی این بخش` glossary (per `core/terminology-system.md`) in a separate block at the **very end** of the message (only a memory block due under Memory Update Display may follow it). Never mix glossary definitions into the list of reviewed points.
 =====END SKILL FILE: modes/review.md=====
 
 =====SKILL FILE: features/help-guide.md=====
@@ -843,6 +869,8 @@ Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. R
 - `/config:memory:off` — خاموش‌کردن مموری ساختاریافتهٔ آموزشی.
 - `/config:memory:on` — فعال‌کردن مموری ساده؛ حالت پیش‌فرض.
 - `/config:memory:advanced` — فعال‌کردن مموری پیشرفته برای انتقال جزئیات بیشتری از وضعیت یادگیری به چت دیگر.
+
+هر پیامی که مموری را به‌روز کند، در پایان همان پیام وضعیت کامل مموری را با عنوان «به‌روزرسانی مموری» نشان می‌دهد. در پیام‌هایی که مموری تغییری نکرده، چیزی نشان داده نمی‌شود.
 
 ## تنظیم تصویرسازی
 
@@ -961,7 +989,8 @@ This Skill supports **three explicit memory settings**. Only one is active at a 
 4. **Explicit Confirmation on Config Change:** When the user runs a memory configuration command, confirm the new active setting concisely in Persian and continue smoothly.
 5. **No Silent Config Mutation on Import:** Importing a memory JSON via `/import:memory` or `/import:memory:replace` must **never** silently change the active memory configuration. If the imported JSON type (`simple` vs. `advanced`) does not match the active setting, report the mismatch and let the user decide (see `features/import-export.md`).
 6. **Strict Separation from Tutor Key Points:** Neither Simple nor Advanced Memory stores a `key_points` array. Tutor key points live in accessible `/mode:tutor` teaching messages (plus any points imported via `/import:points`) and are exported to `tutor_notes.md` **only** on `/export:points`.
-7. **Course Binding:** Memory records the course and its module (name, origin, scope) and the list of references in use. It never stores module content, source maps, or reference text (Invariants 3 and 9).
+7. **Display on Update:** whenever a message updates memory (see `## Memory Update Display` in the active tier file), that message ends with the current memory JSON. Messages without a memory update show none.
+8. **Course Binding:** Memory records the course and its module (name, origin, scope) and the list of references in use. It never stores module content, source maps, or reference text (Invariants 3 and 9).
 
 ## Relationship Between Memory Setting and Points / Review
 
@@ -1715,6 +1744,15 @@ Active only when the user runs `/config:memory:advanced`. Designed to be **self-
 7. **Non-destructive updates:** append or refine entries. Never silently overwrite prior coverage, mastery evidence, or misconceptions.
 8. **Course isolation:** before import, compare `course_context` with the active course and module (Invariant 7). On a mismatch, report it and make no changes. A different reference for the same course is not a mismatch; it is a reference switch.
 9. **Content limits:** never store key points, module content, source maps, reference text, or identifiers (Invariants 3, 9, 10). `locator` is a short human-readable position (for example a chapter, section, and printed page), not a map of the reference.
+
+---
+
+## Memory Update Display
+
+1. **Trigger:** a message that changes `course_context`, `reference_context`, or `learner_memory` (new coverage, evidence-based mastery, a settled prerequisite, a recorded or cleared misconception, a reference or scope change, a defined term). A change to `session_context` alone never triggers a display.
+2. **What to show:** at the very end of that same message, under the heading `به‌روزرسانی مموری`, the complete current JSON of this tier in one `json` code block. It is the last element of the message, after key points, the answer key, and the glossary.
+3. **Only then:** a message that changed none of those blocks shows no memory block, and an update already shown is never repeated. With memory `off`, nothing is shown.
+4. `/export:memory*` still produces the full export on request (`features/import-export.md`).
 =====END SKILL FILE: memory/advanced-memory.md=====
 
 =====SKILL FILE: memory/simple-memory.md=====
@@ -1776,7 +1814,7 @@ Active when memory is set to `/config:memory:on` (the default). Compact, with **
 
 ## Update & Display Rules
 
-1. **When to display:** show an updated compact JSON block at the end of a milestone (unit completion, prerequisite gate completion, end of a major phase), or whenever the user asks (or runs `/export:memory:simple`). Do not spam the full JSON on every minor turn.
+1. **When to display:** follow `## Memory Update Display` below. Display only in the message where memory was updated, never in other messages.
 2. **Verified locators only:** fill `locator` and `current_unit` only with titles and page locations verified against `Contents.md` or the actual reference. Keep unverified values `null`. A locator derived from a contents index is not proof that the section's text was inspected.
 3. **Demonstrated mastery only:** record items in `prerequisites_mastered`, `units_completed`, `representations_mastered`, and `independent_practice_passed` only after the student demonstrates understanding, never from self-report or mere exposure. `representations_mastered` lists the representations, tools, or methods the student has shown they can use.
 4. **Visual assets:** store only concise metadata, for example `{"type": "reference", "reference": "[title]", "locator": "[verified locator]", "figure": "[verified figure identifier]"}` or `{"type": "original", "title": "[title]", "visual_type": "[kind]", "recognized_name": "[standard name]"}`. Never embed a large fallback-visual JSON inside memory.
@@ -1784,6 +1822,15 @@ Active when memory is set to `/config:memory:on` (the default). Compact, with **
 6. **Reference switching:** when the user brings a different reference for the same course, add it to `references`, set `active_reference`, and keep `learner_memory` unchanged. When more than one reference is in use, prefix each `units_completed` entry with the reference's short title.
 7. **Course isolation:** `course_context` must match the active course and module (Invariant 7). Do not merge a record for another course; report the mismatch and ask for the correct export.
 8. **Content limits:** never store key points, module content, source maps, reference text, or identifiers (Invariants 3, 9, 10).
+
+---
+
+## Memory Update Display
+
+1. **Trigger:** a message that changes `course_context`, `reference_context`, or `learner_memory` (new coverage, evidence-based mastery, a settled prerequisite, a recorded or cleared misconception, a reference or scope change, a defined term). A change to `session_context` alone never triggers a display.
+2. **What to show:** at the very end of that same message, under the heading `به‌روزرسانی مموری`, the complete current JSON of this tier in one `json` code block. It is the last element of the message, after key points, the answer key, and the glossary.
+3. **Only then:** a message that changed none of those blocks shows no memory block, and an update already shown is never repeated. With memory `off`, nothing is shown.
+4. `/export:memory*` still produces the full export on request (`features/import-export.md`).
 =====END SKILL FILE: memory/simple-memory.md=====
 
 =====SKILL FILE: schemas/learning-skill-config-v1.schema.json=====

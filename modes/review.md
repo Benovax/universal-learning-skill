@@ -30,4 +30,4 @@ Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. R
    Without such a structure, group by topic. If a module is active, its `Grouping` may add domain groupings, such as grouping by sub-area.
 2. **Smart deduplication:** merge exact duplicate points while **preserving every important equation, condition, convention, assumption, approximation, and technical distinction**. Add the module's `Preserved Details`.
 3. **Preserve citations:** keep verified reference locators (chapter, section, printed page) attached to each section or point whenever available. Never invent missing page numbers.
-4. **Glossary separation:** place the compact `واژگان تخصصی این بخش` glossary (per `core/terminology-system.md`) in a separate block at the **very end** of the message. Never mix glossary definitions into the list of reviewed points.
+4. **Glossary separation:** place the compact `واژگان تخصصی این بخش` glossary (per `core/terminology-system.md`) in a separate block at the **very end** of the message (only a memory block due under Memory Update Display may follow it). Never mix glossary definitions into the list of reviewed points.

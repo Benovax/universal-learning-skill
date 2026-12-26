@@ -106,7 +106,7 @@ Rules:
 A module is valid when:
 1. `Manifest.md` exists, follows §2, and carries `Contract: learning-module/1`.
 2. `Methodology-Core.md` exists.
-3. Every file other than `Manifest.md` is listed in `Files`, and every listed file exists.
+3. Every module file other than `Manifest.md` is listed in `Files`, and every listed file exists. Repository-only files are not module files and are ignored: `README.md`, `LICENSE*`, `CHANGELOG.md`, and files whose names begin with a dot.
 4. File names follow §1.
 5. The module contains no reference files, learner data, or book-specific locators.
 
