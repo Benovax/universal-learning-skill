@@ -32,7 +32,7 @@ This repository is a learning skill: instructions an AI assistant follows to tea
 | is under `/mode:review` | `modes/review.md` |
 | runs with memory `on` (Simple) | `memory/simple-memory.md` |
 | runs with memory `advanced` | `memory/advanced-memory.md` |
-| runs with an active module | in the module's repository: `Manifest.md`, `Methodology-Core.md`, `Extension-<Mode>.md`, and the shard files the topic falls under |
+| runs with an active module | from the module's installed or supplied files, otherwise from its repository: `Manifest.md`, `Methodology-Core.md`, `Extension-<Mode>.md`, and the shard files the topic falls under |
 | needs a visual | `core/imaging-config.md`, `features/visual-routing.md`, then `features/interactive-visuals.md` (Tier A or B) or `features/visual-fallback.md` (Tier C) |
 | needs fallback visual JSON | `schemas/learning-visual-v1.schema.json` |
 | is the first educational work of the chat, or changes the module | `core/module-resolution.md`, `MODULES.md` |

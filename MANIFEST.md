@@ -1,6 +1,6 @@
 # Skill Manifest — Universal Learning Skill
 
-This manifest lists every file's responsibility. **Which files to open in a given turn is decided by the Route Table in `SKILL.md` §1**, applied to every message; this table explains the files and does not replace it. Never open files that are not on the turn's route.
+This manifest lists every file's responsibility. **Which files to open in a given turn is decided by the Route Table in `SKILL.md` §1**, applied to every message; this table explains the files and does not replace it. Never open files that are not on the turn's route. Files are named by path relative to the skill root; for an installed copy they are opened by path, never by link (`SKILL.md` §1).
 
 ## Directory & Loading Map
 
