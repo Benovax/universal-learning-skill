@@ -8,8 +8,4 @@ The list of Domain Methodology Modules that the General Skill can load. Each mod
 
 | Module | Repository |
 |---|---|
-
-<!--
-Example row (delete this comment when adding the first real row):
-| <Module Name> | https://github.com/<owner>/<module-repository> |
--->
+| Electrodynamics | https://github.com/Benovax/electrodynamics-universal-dms |

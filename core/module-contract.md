@@ -95,7 +95,7 @@ Rules:
 
 ## 5. Specialized Capabilities
 
-- **`Capability-VisualSchema.json`:** used only when a Tier C fallback visual is authored. It must remain compatible with the General schema `schemas/learning-visual-v1.schema.json`, adding domain diagram types and nothing that contradicts it.
+- **`Capability-VisualSchema.json`:** used only when a Tier C fallback visual is authored. It must remain compatible with the General schema `schemas/learning-visual-v1.schema.json`, adding domain diagram types and nothing that contradicts it. Build it as an `allOf` of a `$ref` to `learning-visual-v1.schema.json` and a schema that only restricts `domain_type` and the free-form `kind` fields to domain vocabularies, keeping a generic or `other` value in each list.
 - **`Capability-Memory.md`:** one section, `Error Categories`, listing domain error and misconception categories the assistant may use when recording errors in learner memory. It cannot add or change memory fields; the schemas belong to the General Skill.
 
 ---

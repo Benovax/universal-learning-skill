@@ -506,11 +506,7 @@ The list of Domain Methodology Modules that the General Skill can load. Each mod
 
 | Module | Repository |
 |---|---|
-
-<!--
-Example row (delete this comment when adding the first real row):
-| <Module Name> | https://github.com/<owner>/<module-repository> |
--->
+| Electrodynamics | https://github.com/Benovax/electrodynamics-universal-dms |
 =====END SKILL FILE: MODULES.md=====
 
 =====SKILL FILE: modes/tutor.md=====
@@ -1099,7 +1095,7 @@ Rules:
 
 ## 5. Specialized Capabilities
 
-- **`Capability-VisualSchema.json`:** used only when a Tier C fallback visual is authored. It must remain compatible with the General schema `schemas/learning-visual-v1.schema.json`, adding domain diagram types and nothing that contradicts it.
+- **`Capability-VisualSchema.json`:** used only when a Tier C fallback visual is authored. It must remain compatible with the General schema `schemas/learning-visual-v1.schema.json`, adding domain diagram types and nothing that contradicts it. Build it as an `allOf` of a `$ref` to `learning-visual-v1.schema.json` and a schema that only restricts `domain_type` and the free-form `kind` fields to domain vocabularies, keeping a generic or `other` value in each list.
 - **`Capability-Memory.md`:** one section, `Error Categories`, listing domain error and misconception categories the assistant may use when recording errors in learner memory. It cannot add or change memory fields; the schemas belong to the General Skill.
 
 ---
@@ -1218,7 +1214,7 @@ DMS designs a complete Domain Methodology Module from the user's references. It 
 1. **Book-independent.** References are evidence for methodology. They are not content to copy. The module contains no page, figure, equation, example, or problem numbers, no chapter structure of any one book, no source map, and no verbatim passages (Invariant 3).
 2. **Domain-universal.** Write the methodology so that it serves any good reference in the domain. Where the references differ in notation or convention, do not pick a side: state the methodology convention-neutrally and require the convention to be declared (`core/shared-rules.md` §5).
 3. **Synthesis across references.** With several references, separate what they share (this becomes the methodology), what they differ on (conventions to declare), and what is specific to one reference (excluded).
-4. **Specific, not generic.** Every sentence must be domain-specific and useful for teaching or solving. Delete anything that only restates a General rule, and do not pad.
+4. **Specific, not generic.** Every sentence must be domain-specific and useful for teaching or solving. Delete anything that only restates a General rule, and do not pad. The files on a turn's route are opened again on every turn, so write tight and avoid repeating a statement across the core, a shard, and an extension.
 5. **Additive and small.** Create an extension file or section only if the mode would be materially worse without it. A small domain may consist of `Manifest.md` and `Methodology-Core.md` alone.
 6. **Honest quality claims.** DMS checks its own work and says so. Never claim independent verification, external review, or testing that did not take place (Invariant 6).
 7. **No overrides, no identifiers.** The module does not add commands, modes, memory fields, or identifiers, and never tries to relax a General rule or invariant.
