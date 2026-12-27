@@ -510,7 +510,7 @@ The list of Domain Methodology Modules that the General Skill can load. Each mod
 
 | Module | Repository |
 |---|---|
-| Electrodynamics | https://github.com/Benovax/electrodynamics-universal-dms |
+| Electrodynamics | https://github.com/domain-extension/electrodynamics-universal-dms |
 =====END SKILL FILE: MODULES.md=====
 
 =====SKILL FILE: modes/tutor.md=====
