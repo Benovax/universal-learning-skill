@@ -15,6 +15,24 @@ This manifest lists every file's responsibility. **Which files to open in a give
 | `core/module-contract.md` | Conditional | What a valid module contains, its Manifest format, and the extension points for each mode. | When a module is supplied, fetched, or built. | General-only mode. |
 | `core/memory-config.md` | Conditional | `/config:memory:*` commands, override tracking, mode-switch persistence. | On any `/config:memory:*` command. | The user only ran `/help`. |
 | `core/imaging-config.md` | Conditional | Platform default whitelist, `/config:imaging:*` commands, override tracking, routing contract. | On any `/config:imaging:*` command and before routing any visual. | Turns with no visual need and no Imaging command. |
+| `core/elegance-config.md` | Conditional | `/config:elegance:*` commands, default (Off), precedence, which field notes apply, effect per mode. | On any `/config:elegance:*` command, and every in-scope reply while Elegance is on. | Elegance is off and no elegance command. |
+| `elegance/method.md` | Conditional | Elegance Part 1: priority order, structure scan, the "worth it" test, independent verification, traps. | Elegance on and the reply solves, derives, proves, checks, explains, or compares. | Elegance off; non-quantitative turns. |
+| `elegance/presentation.md` | Conditional | Elegance Part 2: structure, notation, reply shape, task notes, review pass. | Same as `elegance/method.md`. | Elegance off; non-quantitative turns. |
+| `elegance/domains/circuits.md` | Conditional | Field notes, shortcut preconditions, and cases for circuits. | Elegance on, circuit problem, no module `Capability-Elegance.md`. | A module covers the field. |
+| `elegance/domains/classical-physics.md` | Conditional | Field notes, preconditions, and cases for classical and modern physics. | Elegance on, physics problem, no module `Capability-Elegance.md`. | A module covers the field. |
+| `elegance/domains/differential-equations.md` | Conditional | Field notes, preconditions, and cases for ODE and PDE. | Elegance on, ODE/PDE problem, no module `Capability-Elegance.md`. | A module covers the field. |
+| `elegance/domains/algebra.md` | Conditional | Field notes, preconditions, and cases for algebra, linear algebra, number theory. | Elegance on, algebra problem, no module `Capability-Elegance.md`. | A module covers the field. |
+| `elegance/domains/calculus.md` | Conditional | Field notes, preconditions, and cases for calculus and engineering mathematics. | Elegance on, calculus problem, no module `Capability-Elegance.md`. | A module covers the field. |
+| `elegance/domains/other-fields.md` | Conditional | Field notes and cases for combinatorics, probability, and other fields. | Elegance on, such a problem, no module `Capability-Elegance.md`. | A module covers the field. |
+| `elegance/refs/techniques.md` | Reference | Twenty techniques for finding structure-exploiting methods. | A technique needs detail, or the field is unfamiliar. | Ordinary in-scope replies. |
+| `elegance/refs/choosing-and-evaluating.md` | Reference | Elegance versus other virtues; evaluation procedure. | Comparing or evaluating solutions. | Ordinary replies. |
+| `elegance/refs/case-library.md` | Reference | Index of nineteen worked comparisons, recurring lessons, and where each case is. | Comparing methods, or a problem resembles a case. | Ordinary replies. |
+| `elegance/refs/concepts.md` | Reference | Definitions, characteristics, glossary of elegance. | The meaning of elegance is asked. | Ordinary replies. |
+| `elegance/refs/exposition-craft.md` | Reference | Exposition rules with reasons, before/after examples, rewriting. | Rewriting or auditing text; explaining the writing rules. | Ordinary replies. |
+| `elegance/refs/writing-standard.md` | Reference | Full catalog of writing patterns and errors. | Auditing text pattern by pattern. | Ordinary replies. |
+| `elegance/refs/qc-checklist.md` | Reference | Final quality checklist. | Before sending a derivation, proof, or rewrite. | Short answers. |
+| `elegance/refs/conventions-and-validity.md` | Reference | Convention choices, physical-validity checks, verifying with code. | A convention, sign, factor, or validity check is in question. | Ordinary replies. |
+| `elegance/refs/sources.md` | Reference | Bibliographies and limits of the evidence. | Sources are asked for. | Ordinary replies. |
 | `modes/tutor.md` | Mode | 5-state adaptive tutoring machine, single-question lock, key-point extraction. | Every reply under `/mode:tutor`. | Any other mode is active. |
 | `modes/quiz.md` | Mode | Multi-question quiz workflow with a consolidated answer key at the end of the set. | Every reply under `/mode:quiz`. | Any other mode is active. |
 | `modes/problem.md` | Mode | 6-phase guided problem solving. | Every reply under `/mode:problem`. | `/mode:problem:solve` or any other mode is active. |
@@ -40,4 +58,4 @@ This manifest lists every file's responsibility. **Which files to open in a give
 
 Repository-only files (`LICENSE`, `CHANGELOG.md`, `.gitignore`, `.gitattributes`, `tools/`) are never loaded at runtime.
 
-`dist/universal-learning-skill-full.md` is a generated single-file copy of every runtime file (built by `tools/build_full_edition.py`). It is the entry point only when the individual files cannot be opened (`SKILL.md` §1). When it is in use, nothing else is loaded.
+`dist/universal-learning-skill-full.md` is a generated single-file copy of the runtime files (built by `tools/build_full_edition.py`), except `elegance/refs/` and `elegance/domains/`. It is the entry point only when the individual files cannot be opened (`SKILL.md` §1). When it is in use, nothing else is loaded, apart from the Elegance files it omits (`SKILL.md` §1).

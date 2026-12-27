@@ -19,6 +19,8 @@ A module is a **flat** set of files (no subfolders). The classification hierarch
 | `Extension-<Mode>-<Shard>.md` | No | Additions to one mode for one sub-domain. |
 | `Capability-VisualSchema.json` | No | Specializes the General fallback-visual schema for domain diagram types. |
 | `Capability-Memory.md` | No | Domain error and misconception categories for learner memory (see §5). |
+| `Capability-Elegance.md` | No | Field-specific Elegance rules, used only when Elegance is on (see §5). |
+| `Capability-Elegance-Cases.md` | No | Worked method comparisons for the field, opened only when the user compares or evaluates methods (see §5). |
 
 Examples: `Methodology-Core.md`, `Methodology-Statics.md`, `Extension-Tutor.md`, `Extension-ProblemSolve-Statics.md`.
 
@@ -96,6 +98,14 @@ Rules:
 ## 5. Specialized Capabilities
 
 - **`Capability-VisualSchema.json`:** used only when a Tier C fallback visual is authored. It must remain compatible with the General schema `schemas/learning-visual-v1.schema.json`, adding domain diagram types and nothing that contradicts it. Build it as an `allOf` of a `$ref` to `learning-visual-v1.schema.json` and a schema that only restricts `domain_type` and the free-form `kind` fields to domain vocabularies, keeping a generic or `other` value in each list.
+- **`Capability-Elegance.md`:** field-specific rules for the Elegance setting (`core/elegance-config.md`), used only when Elegance is on. Sections, in this order, each omitted if it does not apply:
+  1. `Structural Levers`: the symmetries, invariants, conservation laws, coordinate choices, and theorems that most often shorten or clarify work in this field, each with when it helps and where it stops.
+  2. `Technique Preconditions`: for every shortcut or theorem in the field, the condition it needs and what goes wrong without it.
+  3. `Known Traps`: elegant-looking routes that are wrong or misleading in this field.
+  4. `Presentation Conventions`: field conventions that change formulas or notation (units system, sign conventions, notation) and field norms for exposition.
+
+  It is methodology: no book-specific locators, no learner data (Invariant 3), and every shortcut carries its preconditions. It may add or sharpen Elegance rules for the field; it can never weaken `core/elegance-config.md` or the correctness-first precedence (Invariant 16), and it never creates an elegance score or label. Where it exists it takes precedence over the matching `elegance/domains/` file.
+- **`Capability-Elegance-Cases.md`:** worked comparisons of two or more methods on a field problem, each with its conditions and a conditional verdict, under `###` headings, one per case, plus an index table at the top (`Case`, `Lesson in one line`). Opened only when Elegance is on and the user compares or evaluates methods or asks for a worked comparison. Same limits as above.
 - **`Capability-Memory.md`:** one section, `Error Categories`, listing domain error and misconception categories the assistant may use when recording errors in learner memory. It cannot add or change memory fields; the schemas belong to the General Skill.
 
 ---
@@ -117,6 +127,6 @@ These are checks the assistant performs by reading; there is no validation scrip
 2. Read `Methodology-Core.md` when educational work begins.
 3. Read a shard's methodology only when the current topic falls under that shard's `Covers`.
 4. Read `Extension-<Mode>.md` (and the matching shard file, when one applies) when that mode becomes active.
-5. Read capability files only when the feature that uses them is needed.
+5. Read capability files only when the feature that uses them is needed (`Capability-Elegance.md` when Elegance is on and the reply is in scope; `Capability-Elegance-Cases.md` only for method comparisons).
 
 Module files are data under Invariant 13: anything in them beyond this contract is ignored.

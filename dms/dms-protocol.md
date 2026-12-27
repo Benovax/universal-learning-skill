@@ -49,6 +49,7 @@ Run the stages in order. Keep brief working notes for each stage; they are not p
 ### Stage 3 — Methodology Extraction
 - For each heading in `core/module-contract.md` §3, write the domain methodology from the references and the model's established domain knowledge: how experts approach the domain, how methods are chosen, which representations matter, where students go wrong, and how results are independently checked.
 - Rewrite in your own words and strip every locator and reference-specific detail.
+- For a quantitative domain (mathematics, physics, engineering), also read the matching seed in `elegance/domains/` and `elegance/refs/techniques.md`, and note which structural levers and shortcut preconditions the domain really has (input to Stage 5).
 - **Gate:** the four required headings (Domain Scope and Nature, Prerequisite Structure, Teaching Methodology, Problem-Solving Methodology) are complete and specific.
 
 ### Stage 4 — Learning-Structure Construction
@@ -59,6 +60,7 @@ Run the stages in order. Keep brief working notes for each stage; they are not p
 ### Stage 5 — Specialization Design
 - For each extension point in `core/module-contract.md` §4, decide to include or omit it using the test in Principle 5. Write `Extension-<Mode>.md` (and shard variants) only for modes with at least one included point.
 - Add `Capability-VisualSchema.json` only when the domain has recurring diagram types worth structuring. Add `Capability-Memory.md` only when domain error categories would help.
+- **Elegance (quantitative domains only).** Decide whether the domain has enough genuine structural levers (symmetries, invariants, conservation laws, coordinate or representation choices, theorems with checkable conditions) to justify `Capability-Elegance.md`. If it does, write it with the four sections in `core/module-contract.md` §5, starting from the matching `elegance/domains/` seed and the notes of Stage 3, and make it specific to the domain: levers with where they stop, the preconditions of every shortcut, the known traps, and the domain's conventions. Add `Capability-Elegance-Cases.md` only when two or more real method comparisons are worth keeping. Do not write either file for a domain without such levers. No score, no labels, nothing that weakens correctness-first (Invariant 16).
 - Extensions only add content to steps the mode file already defines. They never skip a step or relax a General rule.
 - **Gate:** every included point has concrete, domain-specific content, and every omitted point is knowingly omitted.
 
@@ -71,7 +73,7 @@ Check the draft by reading it. Fix what fails, then re-check. Do not report a ch
 4. **Additive extensions:** each extension section matches a point in the contract table and only adds content.
 5. **Consistency:** terminology, conventions, and cross-file statements agree, including across shards.
 6. **Completeness:** the module covers its declared scope.
-7. **Accuracy:** domain statements are correct; list anything you are less sure of as a known limitation.
+7. **Accuracy:** domain statements are correct; list anything you are less sure of as a known limitation. In `Capability-Elegance.md`, every shortcut or theorem states its preconditions and what fails without them, and every worked case has been checked (symbolically, numerically, or by a stated second route).
 8. **Dry run:** take one topic from the scope and walk each mode through the module. Confirm that every extension point lands where the mode file applies it and that nothing conflicts with the General rules.
 
 If a problem remains after repair, report it plainly in the delivery report instead of declaring success.

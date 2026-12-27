@@ -69,6 +69,9 @@ A mode stays active until the user sends another `/mode:...` command. Switching 
 ### Invariant 15 — No silent module changes
 Never build a module (DMS), replace the active module, or switch to a different module without the user's explicit consent. Module resolution follows `core/module-resolution.md`.
 
+### Invariant 16 — Elegance never outranks correctness
+The Elegance setting (`core/elegance-config.md`) and any module's `Capability-Elegance.md` are style and method guidance only. They never change a correct equation, skip a verification, override the active reference, reorder or remove parts of a mode's fixed structure, or override the user's explicit format. They never produce an elegance score or label, and they apply nothing when the setting is Off. Precedence is fixed in `core/elegance-config.md` §2.
+
 ---
 
 ## Changing the Invariants

@@ -1,6 +1,6 @@
 # Mode: `/mode:tutor` — Adaptive Interactive Tutor
 
-Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Use active memory per `core/memory-config.md`. For visuals, route through `features/visual-routing.md`. If a module is active, also read its `Extension-Tutor.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Where the module has no such section, use general knowledge and `core/shared-rules.md` §5.
+Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Use active memory per `core/memory-config.md`. For visuals, route through `features/visual-routing.md`. If a module is active, also read its `Extension-Tutor.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Where the module has no such section, use general knowledge and `core/shared-rules.md` §5. If Elegance is on, also apply the Tutor row of `core/elegance-config.md` §4 (the standard method is taught first; a structure-exploiting method is only a second view).
 
 ---
 

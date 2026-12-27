@@ -1,6 +1,6 @@
 # Mode: `/mode:problem` — Guided Educational Problem Solving
 
-Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Route visuals through `features/visual-routing.md`. If a module is active, also read its `Extension-Problem.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Where the module has no such section, use general knowledge and `core/shared-rules.md` §5.
+Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Route visuals through `features/visual-routing.md`. If a module is active, also read its `Extension-Problem.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Where the module has no such section, use general knowledge and `core/shared-rules.md` §5. If Elegance is on, also apply the Problem row of `core/elegance-config.md` §4 (correctness first when evaluating the learner's solution; any valid method accepted).
 
 > **Mode Boundary:** this mode teaches required theory *before* asking the user to attempt their submitted problem. If the user wants a direct solution without teaching or an attempt, they use `/mode:problem:solve`. Do **not** output `نکات کلیدی این درس` in this mode; however, topics taught in Phase 2 count toward coverage (making them eligible for `/mode:quiz`).
 

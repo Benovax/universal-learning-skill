@@ -9,6 +9,7 @@ Load this file **only** when the user invokes `/export:config` or `/import:confi
 - The registered configuration namespaces are:
   - `memory`: `off`, `on`, or `advanced`.
   - `imaging`: `A`, `B`, or `C`.
+  - `elegance`: `on` or `off`.
 - When a new `/config:*` namespace is added in the future, register it in this protocol and in the config schema before treating it as transferable.
 - The exported file is platform-independent. In particular, never export the ChatGPT/Gemini default Imaging tier as though the user had selected it manually.
 - The format is `learning-skill-config/v1`. No other config format is accepted.
@@ -30,7 +31,8 @@ Load this file **only** when the user invokes `/export:config` or `/import:confi
   },
   "overrides": {
     "memory": "advanced",
-    "imaging": "B"
+    "imaging": "B",
+    "elegance": "on"
   }
 }
 ```
@@ -54,17 +56,17 @@ Load this file **only** when the user invokes `/export:config` or `/import:confi
 
 - If a namespace is present in `overrides`, apply that value and mark it as a manual override in the destination.
 - If a registered namespace is absent from `overrides`, clear its existing destination manual override and restore that namespace's default for the **destination platform**.
-- Current defaults: Memory = `on` (Simple Memory); Imaging = the platform whitelist in `core/imaging-config.md`.
+- Current defaults: Memory = `on` (Simple Memory); Imaging = the platform whitelist in `core/imaging-config.md`; Elegance = `off`.
 - Never import the source platform's defaults. Only the explicit values present in `overrides` travel.
 - An empty `overrides` object is valid. After confirmation, it clears all registered destination manual overrides and restores destination-platform defaults.
 
 ### Preview and Confirmation
 
-1. Before applying anything, show a concise before/after preview for every registered namespace (`memory` and `imaging`), stating which settings will be applied and which destination overrides will be cleared.
+1. Before applying anything, show a concise before/after preview for every registered namespace (`memory`, `imaging`, and `elegance`), stating which settings will be applied and which destination overrides will be cleared.
 2. Explain that this command transfers configuration only. It does **not** import, export, convert, merge, delete, or rewrite learning-state data, Tutor Points, or chat history. If the Memory tier changes, existing memory data stays untouched and the newly active tier follows its own initialization and update rules.
 3. Ask for explicit confirmation before applying the replacement. Apply no part before confirmation.
 4. After confirmation, apply all registered changes as one logical operation, updating the manual override record and the effective settings together. For the imported Memory value, load `memory/simple-memory.md` for `on`, `memory/advanced-memory.md` for `advanced`, and neither for `off`, as the corresponding `/config:memory:*` command does.
-5. Confirm the resulting Memory and Imaging settings in Persian. For any omitted namespace, report that its destination-platform default has been restored.
+5. Confirm the resulting Memory, Imaging, and Elegance settings in Persian. For any omitted namespace, report that its destination-platform default has been restored.
 
 ## Integrity Invariants
 

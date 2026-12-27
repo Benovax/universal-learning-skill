@@ -23,7 +23,8 @@
       "additionalProperties": false,
       "properties": {
         "memory": { "type": "string", "enum": ["off", "on", "advanced"] },
-        "imaging": { "type": "string", "enum": ["A", "B", "C"] }
+        "imaging": { "type": "string", "enum": ["A", "B", "C"] },
+        "elegance": { "type": "string", "enum": ["on", "off"] }
       }
     }
   }

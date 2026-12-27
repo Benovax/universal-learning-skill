@@ -15,6 +15,8 @@ REPO_URL = sys.argv[1] if len(sys.argv) > 1 else "https://github.com/Benovax/uni
 SKIP_DIRS = {".git", "dist", "tools"}
 SKIP_NAMES = {"README.md", "CHANGELOG.md", ".gitignore", ".gitattributes"}
 SKIP_PREFIXES = ("LICENSE",)
+# Large Elegance references, opened only on demand; left out to keep this edition small.
+SKIP_PATHS = ("elegance/refs/", "elegance/domains/")
 
 # Included first, in this order, so a truncated copy still holds the essentials.
 FIRST = [
@@ -34,6 +36,8 @@ def runtime_files():
         if not p.is_file() or set(rel.parts) & SKIP_DIRS:
             continue
         if p.name in SKIP_NAMES or p.name.startswith(SKIP_PREFIXES):
+            continue
+        if rel.as_posix().startswith(SKIP_PATHS):
             continue
         found.add(rel.as_posix())
     missing = [f for f in FIRST if f not in found]
@@ -56,10 +60,11 @@ def main():
         "Format: ULS-FULL/1\n"
         f"Source: {REPO_URL}\n"
         f"Files: {len(files)}\n\n"
-        "This one file holds every runtime file of the skill and is equivalent to the repository.\n"
+        "This one file holds the runtime files of the skill, except elegance/refs/ and elegance/domains/.\n"
         "How to use it: follow the SKILL.md section first. Wherever any file refers to a path "
         "(for example `core/invariants.md`), read that path from the section of the same name below. "
-        "Do not fetch anything else.\n"
+        "Do not fetch anything else, except the Elegance files left out of this edition when Elegance is on "
+        "(see SKILL.md section 1).\n"
         f"Each file starts with a line `{BEGIN}<path>=====` and ends with `{END}<path>=====`. "
         "If the text stops before the final line `END OF EDITION`, it was cut off: "
         "tell the user which file was cut and ask them to resend the file or use the ZIP.\n"

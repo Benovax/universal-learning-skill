@@ -1,6 +1,6 @@
 # Mode: `/mode:problem:solve` — Direct Problem Solving
 
-Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Route visuals through `features/visual-routing.md`. If a module is active, also read its `Extension-ProblemSolve.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Where the module has no such section, use general knowledge and `core/shared-rules.md` §5.
+Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Route visuals through `features/visual-routing.md`. If a module is active, also read its `Extension-ProblemSolve.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Where the module has no such section, use general knowledge and `core/shared-rules.md` §5. If Elegance is on, also apply the ProblemSolve row of `core/elegance-config.md` §4 (method selection and derivation text, inside the fixed headings below).
 
 > **Precedence & Mode Boundary:** `/mode:problem:solve` takes precedence over `/mode:problem`. Skip preliminary theoretical instruction, worked teaching examples, diagnostic questions, Socratic detours, and requests for a student attempt. Do **not** output `نکات کلیدی این درس` in this mode.
 

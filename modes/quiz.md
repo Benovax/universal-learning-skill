@@ -1,6 +1,6 @@
 # Mode: `/mode:quiz` — Adaptive Quiz Generator
 
-Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Route any required visuals through `features/visual-routing.md`. If a module is active, also read its `Extension-Quiz.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Where the module has no such section, use general knowledge.
+Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Route any required visuals through `features/visual-routing.md`. If a module is active, also read its `Extension-Quiz.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Where the module has no such section, use general knowledge. If Elegance is on, also apply the Quiz row of `core/elegance-config.md` §4 (method-fit and shortcut-condition questions; every valid method accepted).
 
 ---
 

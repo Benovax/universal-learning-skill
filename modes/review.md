@@ -1,6 +1,6 @@
 # Mode: `/mode:review` — Structured Review of Tutor Key Points
 
-Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Route visuals through `features/visual-routing.md` only if a diagram is explicitly needed. If a module is active, also read its `Extension-Review.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there.
+Prerequisites: Follow `core/shared-rules.md` and `core/terminology-system.md`. Route visuals through `features/visual-routing.md` only if a diagram is explicitly needed. If a module is active, also read its `Extension-Review.md` (and the matching shard file) per `core/module-contract.md`; the points named below come from there. Elegance has no effect in this mode (`core/elegance-config.md` §4).
 
 ---
 
